@@ -403,6 +403,33 @@ a { color: inherit; }
 .strip ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 .strip li li + li { margin-top: 0.3rem; }
 
+/* Photo panel: picture on the left, words on the right */
+.photo-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 36px;
+  align-items: center;
+  background-color: #2b1d3d;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 28%, transparent 31%);
+  background-size: 14px 14px;
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border);
+  outline: 6px solid var(--white);
+  outline-offset: -9px;
+  transform: rotate(-1.5deg);
+}
+.photo-text {
+  background: var(--white);
+  border: var(--border);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
 /* Finale */
 .finale {
   margin-top: 56px;
@@ -446,6 +473,18 @@ a { color: inherit; }
   .book { padding: 14px 12px 36px; }
   .w2, .w3, .w4, .w6 { grid-column: span 6; }
   .panel.team { grid-template-columns: 1fr; gap: 24px; }
+  .photo-panel { grid-template-columns: 1fr; gap: 24px; }
+  .photo { transform: none; }
+  .photo-text .bubble-left::before {
+    left: 36px; top: -22px;
+    border-width: 0 0 22px 22px;
+    border-color: transparent transparent var(--ink) transparent;
+  }
+  .photo-text .bubble-left::after {
+    left: 39px; top: -15px;
+    border-width: 0 0 16px 16px;
+    border-color: transparent transparent var(--white) transparent;
+  }
   .team .bubble-left::before {
     left: 36px; top: -22px;
     border-width: 0 0 22px 22px;
