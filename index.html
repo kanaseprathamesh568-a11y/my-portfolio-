@@ -1,15 +1,267 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Prathamesh Kanase</title>
-    <meta name="description" content="Prathamesh Kanase, first-year B.Tech CSE (AI & ML) student. Drive a boat around a moonlit 3D bay to explore projects, skills, journey and contact." />
-    <meta name="theme-color" content="#17142f" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <noscript>Prathamesh Kanase: this portfolio needs JavaScript to show the 3D island.</noscript>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prathamesh Kanase | Portfolio</title>
+  <meta name="description" content="Portfolio of Prathamesh Kanase, a first-year B.Tech CSE (AI and ML) student: Python projects, team hackathon builds and open-source pull requests, told as a comic." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#solo">Skip to projects</a>
+
+  <main class="book">
+
+    <!-- COVER -->
+    <header class="panel cover">
+      <div class="masthead">
+        <span>Issue 1</span>
+        <span>December 2026</span>
+      </div>
+
+      <div class="cover-body">
+        <p class="caption cover-caption">First-year B.Tech CSE (AI &amp; ML) at Newton School of Technology, S-VYASA</p>
+
+        <h1 class="cover-title">
+          <span>Prathamesh</span>
+          <span>Kanase</span>
+        </h1>
+
+        <div class="bubble cover-bubble">
+          <p>Hi! I build data and AI tools in Python, and I make web pages with HTML and CSS. This is my first semester, one panel at a time.</p>
+        </div>
+
+        <div class="cover-links">
+          <a class="btn btn-yellow" href="#solo">Read my projects</a>
+          <a class="btn" href="https://github.com/kanaseprathamesh568-a11y">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/prathamesh-kanase-a64723430">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="burst cover-burst" aria-hidden="true"><span>4 projects<br />3 team builds<br />5 PRs</span></div>
+    </header>
+
+    <nav class="contents" aria-label="Chapters">
+      <a href="#solo">Solo projects</a>
+      <a href="#team">Team builds</a>
+      <a href="#powers">Skills</a>
+      <a href="#oss">Open source</a>
+      <a href="#story">Story so far</a>
+      <a href="#next">Next issue</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- CHAPTER 1 -->
+    <section id="solo" class="chapter" aria-labelledby="solo-h">
+      <h2 id="solo-h" class="chapter-title"><span class="chapter-no">Chapter 1</span> Solo projects</h2>
+
+      <div class="grid">
+        <article class="panel w4 tint-cyan">
+          <p class="caption">Python</p>
+          <h3>DataSetu</h3>
+          <p>Turns messy Indian government spreadsheets into clean, validated REST APIs with a single command.</p>
+          <p>It copes with odd encodings, banner rows and multi-row headers, and maps place names to LGD codes.</p>
+          <div class="panel-foot">
+            <span class="burst-tag">55/55 tests pass!</span>
+            <a class="btn btn-yellow" href="https://datasetu-five.vercel.app/">Live sandbox</a>
+            <a class="btn" href="https://github.com/kanaseprathamesh568-a11y/datasetu">Code</a>
+          </div>
+        </article>
+
+        <article class="panel w2">
+          <p class="caption">Python</p>
+          <h3>SRE Incident Agent</h3>
+          <p>An agent that fixes server incidents such as crash-looping pods, and checks live metrics before it calls one resolved.</p>
+          <div class="panel-foot">
+            <span class="burst-tag">16 tests</span>
+            <a class="btn" href="https://github.com/kanaseprathamesh568-a11y/sre-incident-agent">Code</a>
+          </div>
+        </article>
+
+        <article class="panel w2">
+          <p class="caption">HTML, CSS, Python</p>
+          <h3>EV Charging Network</h3>
+          <p>A 13-slide pitch for valet-run city charging hubs and shared highway chargers, as a web deck and a PowerPoint made with Python.</p>
+          <div class="panel-foot">
+            <a class="btn btn-yellow" href="https://kanaseprathamesh568-a11y.github.io/ev-charging-network-presentation/">Open the deck</a>
+            <a class="btn" href="https://github.com/kanaseprathamesh568-a11y/ev-charging-network-presentation">Code</a>
+          </div>
+        </article>
+
+        <article class="panel w4 tint-magenta">
+          <p class="caption">Python</p>
+          <h3>The Digital Detective</h3>
+          <p>Eight hands-on missions through how a computer works: the terminal, processes and permissions, how programs run, number systems, Git and GitHub, and networking.</p>
+          <div class="panel-foot">
+            <span class="burst-tag">8 missions</span>
+            <a class="btn" href="https://github.com/kanaseprathamesh568-a11y/digital-detective-8075">Read the report</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section id="team" class="chapter" aria-labelledby="team-h">
+      <h2 id="team-h" class="chapter-title"><span class="chapter-no">Chapter 2</span> Team builds</h2>
+      <p class="chapter-note">Hackathon projects I built with teammates. The bubbles show my part.</p>
+
+      <div class="grid">
+        <article class="panel w6 team">
+          <div>
+            <p class="caption">IIT Bombay Techfest, Perceptron hackathon</p>
+            <h3>Sikora AI</h3>
+            <p>A Socratic tutor that works out why a learner is stuck instead of just handing over the answer.</p>
+            <div class="panel-foot">
+              <a class="btn btn-yellow" href="https://sikoraai.onrender.com">Open the app</a>
+              <a class="btn" href="https://github.com/kunalsinghparmar13/Misconception-Tutor">Code</a>
+            </div>
+          </div>
+          <div class="bubble bubble-left">
+            <p class="bubble-head">My part</p>
+            <ul>
+              <li>Saved learner progress to a cloud database</li>
+              <li>Added streaks, daily challenges and XP levels</li>
+              <li>Added Socratic teaching in Indian languages</li>
+              <li>Built an answer gate: the solution opens only after the right answer</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel w3 tint-yellow">
+          <p class="caption">Team 0098 hackathon</p>
+          <h3>Secret Wards</h3>
+          <p>An offline privacy firewall that masks personal details in English, Hindi and Hinglish hospital exports, with no LLMs.</p>
+          <div class="bubble bubble-up">
+            <p class="bubble-head">My part</p>
+            <ul>
+              <li>Plugged the multilingual detector into the pipeline</li>
+              <li>Fixed record-linkage handoffs and added readiness tests</li>
+              <li>Hardened the FHIR output</li>
+            </ul>
+          </div>
+          <div class="panel-foot">
+            <span class="burst-tag">201 tests</span>
+            <a class="btn" href="https://github.com/divyanshkush437-source/secret-wards-team-0098">Code</a>
+          </div>
+        </article>
+
+        <article class="panel w3">
+          <p class="caption">Team project</p>
+          <h3>SkillSetu</h3>
+          <p>A mobile-first, zero-commission directory that connects Mumbai's workers with local jobs.</p>
+          <div class="bubble bubble-up">
+            <p class="bubble-head">My part</p>
+            <ul>
+              <li>Expanded the backend</li>
+              <li>Built guided flows for search, sign-up and job posts in several languages</li>
+              <li>Made speech playback work across browsers</li>
+            </ul>
+          </div>
+          <div class="panel-foot">
+            <a class="btn" href="https://github.com/divyanshkush437-source/skillsetu">Code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section id="powers" class="chapter" aria-labelledby="powers-h">
+      <h2 id="powers-h" class="chapter-title"><span class="chapter-no">Chapter 3</span> Skills</h2>
+
+      <div class="grid">
+        <article class="panel w2 power tint-cyan">
+          <h3 class="power-name">Python</h3>
+          <p>DataSetu, SRE Incident Agent, The Digital Detective and my parts of the team builds.</p>
+        </article>
+        <article class="panel w2 power tint-yellow">
+          <h3 class="power-name">HTML</h3>
+          <p>The EV Charging Network web deck, and this page.</p>
+        </article>
+        <article class="panel w2 power tint-magenta">
+          <h3 class="power-name">CSS</h3>
+          <p>Layouts and styling for the EV deck, and every panel you see here.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section id="oss" class="chapter" aria-labelledby="oss-h">
+      <h2 id="oss-h" class="chapter-title"><span class="chapter-no">Chapter 4</span> Open source</h2>
+
+      <article class="panel oss">
+        <p class="caption">Exercism Go track, December 2026</p>
+        <p class="oss-lead">Five pull requests through my class's fork, each one a small, checked change.</p>
+        <ol class="pr-list">
+          <li><a href="https://github.com/nst-org/exercism-go/pull/44"><b>#44</b> Explained what a Go test file does and how to run it</a></li>
+          <li><a href="https://github.com/nst-org/exercism-go/pull/45"><b>#45</b> Checked the two-fer instructions by running them</a></li>
+          <li><a href="https://github.com/nst-org/exercism-go/pull/46"><b>#46</b> Showed the "faster" leap-year method was slower on an Apple M5</a></li>
+          <li><a href="https://github.com/nst-org/exercism-go/pull/47"><b>#47</b> Fixed a code example that was not in standard Go format</a></li>
+          <li><a href="https://github.com/nst-org/exercism-go/pull/48"><b>#48</b> Explained which Pig Latin rules can share one loop</a></li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section id="story" class="chapter" aria-labelledby="story-h">
+      <h2 id="story-h" class="chapter-title"><span class="chapter-no">Chapter 5</span> The story so far</h2>
+
+      <ol class="strip">
+        <li class="panel">
+          <p class="caption">October 2026</p>
+          <ul>
+            <li>Learned Git, the terminal and log analysis in class worksheets</li>
+            <li>Made the EV Charging Network pitch</li>
+          </ul>
+        </li>
+        <li class="panel tint-cyan">
+          <p class="caption">November 2026</p>
+          <ul>
+            <li>Built DataSetu and SRE Incident Agent</li>
+            <li>Finished The Digital Detective</li>
+            <li>Sikora AI, SkillSetu and Secret Wards with my teams</li>
+          </ul>
+        </li>
+        <li class="panel">
+          <p class="caption">December 2026</p>
+          <ul>
+            <li>Added the answer gate to Sikora AI</li>
+            <li>Sent five pull requests to the Exercism Go track</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section id="next" class="chapter" aria-labelledby="next-h">
+      <h2 id="next-h" class="chapter-title"><span class="chapter-no">Next issue</span> Ideas I'm working on</h2>
+
+      <div class="grid">
+        <article class="panel w3 tint-yellow">
+          <p class="caption">T-Hub Climate Tech Launchpad</p>
+          <h3>Night-time road visibility</h3>
+          <p>Motion-triggered light strips and road markers that make pedestrians and hazards visible at night.</p>
+        </article>
+        <article class="panel w3">
+          <p class="caption">Pitch</p>
+          <h3>Bottles to 3D-printer filament</h3>
+          <p>A small, low-cost machine that shreds, dries and extrudes PET bottles into filament for schools, colleges and makerspaces.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- END -->
+    <footer id="contact" class="panel finale">
+      <p class="finale-title">To be continued&hellip;</p>
+      <div class="bubble finale-bubble">
+        <p>Want to see the code or talk about a project? Find me here.</p>
+      </div>
+      <div class="cover-links">
+        <a class="btn btn-yellow" href="https://github.com/kanaseprathamesh568-a11y">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/prathamesh-kanase-a64723430">LinkedIn</a>
+      </div>
+      <p class="credits">Built with plain HTML and CSS. Fonts: Bangers and Comic Neue, under the SIL Open Font License.</p>
+    </footer>
+
+  </main>
+</body>
 </html>

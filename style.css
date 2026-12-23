@@ -1,0 +1,470 @@
+/* Comic-book portfolio. Plain CSS, no build step. */
+
+@font-face {
+  font-family: "Bangers";
+  src: url("fonts/bangers-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Comic Neue";
+  src: url("fonts/comic-neue-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Comic Neue";
+  src: url("fonts/comic-neue-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* The four printing inks plus newsprint */
+:root {
+  --paper: #fdf6e0;
+  --ink: #000000;
+  --cyan: #00aeef;
+  --magenta: #ec008c;
+  --yellow: #fff200;
+  --white: #ffffff;
+  --border: 3px solid var(--ink);
+  --gutter: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  /* faint newsprint dots */
+  background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1.4px);
+  background-size: 6px 6px;
+  color: var(--ink);
+  font-family: "Comic Neue", "Comic Sans MS", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+h1, h2, h3, .finale-title, .power-name, .burst span, .burst-tag {
+  font-family: "Bangers", "Impact", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+h3 { font-size: 2rem; line-height: 1; margin: 0.35rem 0 0.6rem; }
+p { margin: 0 0 0.75rem; max-width: 62ch; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--magenta);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--yellow);
+  border: var(--border);
+  padding: 6px 12px;
+  font-weight: 700;
+  z-index: 10;
+}
+.skip:focus { left: 8px; }
+
+/* The page */
+.book {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+/* A comic panel */
+.panel {
+  position: relative;
+  background: var(--white);
+  border: var(--border);
+  padding: 22px 22px 20px;
+  overflow: hidden;
+}
+
+.tint-cyan    { background-color: #d8f2fc; }
+.tint-magenta { background-color: #fde0f0; }
+.tint-yellow  { background-color: #fffbc2; }
+
+/* Yellow caption box, like the narrator's boxes in a comic */
+.caption {
+  display: inline-block;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  padding: 2px 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 0 0 0.4rem;
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+/* Speech bubbles */
+.bubble {
+  position: relative;
+  background: var(--white);
+  border: var(--border);
+  border-radius: 28px;
+  padding: 16px 20px;
+  margin: 0.5rem 0 1rem;
+}
+.bubble p:last-child, .bubble ul:last-child { margin-bottom: 0; }
+.bubble::before,
+.bubble::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+/* tail pointing down-left (default) */
+.bubble::before {
+  left: 36px; bottom: -22px;
+  border-width: 22px 22px 0 0;
+  border-color: var(--ink) transparent transparent transparent;
+}
+.bubble::after {
+  left: 39px; bottom: -15px;
+  border-width: 16px 16px 0 0;
+  border-color: var(--white) transparent transparent transparent;
+}
+/* tail pointing up */
+.bubble-up::before {
+  top: -22px; bottom: auto; left: 36px;
+  border-width: 0 0 22px 22px;
+  border-color: transparent transparent var(--ink) transparent;
+}
+.bubble-up::after {
+  top: -15px; bottom: auto; left: 39px;
+  border-width: 0 0 16px 16px;
+  border-color: transparent transparent var(--white) transparent;
+}
+/* tail pointing left */
+.bubble-left::before {
+  left: -22px; top: 34px; bottom: auto;
+  border-width: 0 22px 22px 0;
+  border-color: transparent var(--ink) transparent transparent;
+}
+.bubble-left::after {
+  left: -15px; top: 37px; bottom: auto;
+  border-width: 0 16px 16px 0;
+  border-color: transparent var(--white) transparent transparent;
+}
+.bubble-head { font-weight: 700; margin-bottom: 0.25rem; }
+.bubble ul { margin: 0; padding-left: 1.2rem; }
+.bubble li + li { margin-top: 0.2rem; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background: var(--white);
+  border: var(--border);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.btn:hover { background: var(--cyan); }
+.btn:active { transform: translate(2px, 2px); }
+.btn-yellow { background: var(--yellow); }
+
+.panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* Small starburst sticker for a result */
+.burst-tag {
+  display: inline-block;
+  background: var(--magenta);
+  color: var(--white);
+  padding: 8px 14px;
+  font-size: 1.2rem;
+  transform: rotate(-4deg);
+  border: var(--border);
+  -webkit-text-stroke: 0.6px var(--ink);
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  padding: 0;
+  background-color: var(--yellow);
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+/* speed lines from behind the name */
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(from 0deg at 62% 42%, rgba(0, 0, 0, 0.09) 0deg 2deg, transparent 2deg 10deg);
+  z-index: -2;
+}
+/* magenta halftone fading in from the corner */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--magenta) 30%, transparent 33%);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 0%, transparent 55%);
+          mask-image: radial-gradient(circle at 100% 100%, #000 0%, transparent 55%);
+  z-index: -1;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  background: var(--ink);
+  color: var(--white);
+  font-family: "Bangers", "Impact", sans-serif;
+  letter-spacing: 0.06em;
+  font-size: 1.3rem;
+  padding: 6px 22px;
+}
+
+.cover-body {
+  padding: 34px 32px 36px;
+  max-width: 760px;
+}
+
+.cover-title {
+  margin: 1.3rem 0 1.4rem;
+  font-size: clamp(4rem, 13vw, 9.5rem);
+  line-height: 0.86;
+  color: var(--white);
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 7px 7px 0 var(--cyan), 10px 10px 0 var(--ink);
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+.cover-title span { display: block; }
+.cover-title span + span { margin-left: 0.5em; }
+
+.cover-bubble { max-width: 470px; font-size: 1.2rem; }
+.cover-bubble p { font-weight: 700; }
+
+.cover-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.8rem; }
+
+/* Big starburst on the cover */
+.burst {
+  position: absolute;
+  right: 40px;
+  bottom: 46px;
+  width: 230px;
+  height: 230px;
+  background: var(--cyan);
+  clip-path: polygon(50% 0%, 59% 15%, 75% 6%, 76% 24%, 94% 22%, 86% 39%, 100% 50%, 86% 61%, 94% 78%, 76% 76%, 75% 94%, 59% 85%, 50% 100%, 41% 85%, 25% 94%, 24% 76%, 6% 78%, 14% 61%, 0% 50%, 14% 39%, 6% 22%, 24% 24%, 25% 6%, 41% 15%);
+  display: grid;
+  place-items: center;
+  transform: rotate(8deg);
+}
+.burst::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  background: var(--white);
+  clip-path: inherit;
+}
+.burst span {
+  position: relative;
+  text-align: center;
+  font-size: 1.55rem;
+  line-height: 1.05;
+}
+
+/* Chapter links */
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: var(--gutter) 0 0;
+  padding: 12px 14px;
+  border: var(--border);
+  background: var(--white);
+}
+.contents a {
+  font-weight: 700;
+  text-decoration: none;
+  padding: 2px 10px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+.contents a:hover { border-color: var(--ink); background: var(--yellow); }
+
+/* ---------- Chapters ---------- */
+.chapter { margin-top: 56px; scroll-margin-top: 16px; }
+
+.chapter-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 var(--gutter);
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1;
+  background: var(--white);
+  border: var(--border);
+  padding: 8px 20px 6px;
+  transform: rotate(-1deg);
+}
+.chapter-no {
+  font-size: 0.45em;
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 4px 10px 2px;
+  transform: translateY(-0.4em);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.chapter-note { font-weight: 700; margin: -4px 0 var(--gutter); }
+
+/* Panel grid: six columns, panels span 2, 3, 4 or 6 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--gutter);
+}
+.grid > .panel { display: flex; flex-direction: column; }
+.w2 { grid-column: span 2; }
+.w3 { grid-column: span 3; }
+.w4 { grid-column: span 4; }
+.w6 { grid-column: span 6; }
+
+/* Team panel: story on the left, bubble on the right */
+.panel.team {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+.team .bubble { margin: 0; }
+
+/* Skills */
+.power { text-align: center; align-items: center; padding-top: 28px; }
+.power-name {
+  font-size: 4rem;
+  margin: 0 0 0.5rem;
+  color: var(--white);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--ink);
+}
+.power p { margin-left: auto; margin-right: auto; }
+
+/* Open source */
+.oss-lead { font-weight: 700; font-size: 1.25rem; }
+.pr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pr-list a {
+  display: block;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  padding: 8px 14px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.pr-list a:hover { background: var(--yellow); }
+.pr-list b {
+  font-family: "Bangers", "Impact", sans-serif;
+  font-weight: 400;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  margin-right: 8px;
+  color: var(--magenta);
+}
+
+/* Story strip: three panels in a row, read left to right */
+.strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+}
+.strip ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.strip li li + li { margin-top: 0.3rem; }
+
+/* Finale */
+.finale {
+  margin-top: 56px;
+  text-align: center;
+  background-color: var(--cyan);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.18) 28%, transparent 31%);
+  background-size: 14px 14px;
+  padding: 40px 24px 28px;
+}
+.finale-title {
+  margin: 0 0 1rem;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  line-height: 1;
+  color: var(--yellow);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--ink);
+}
+.finale-bubble { display: inline-block; max-width: 480px; font-weight: 700; }
+.finale-bubble::before { left: 50%; margin-left: -11px; }
+.finale-bubble::after { left: 50%; margin-left: -8px; }
+.finale .cover-links { justify-content: center; margin-top: 1.6rem; }
+.credits {
+  margin: 1.8rem auto 0;
+  font-size: 0.9rem;
+  background: var(--white);
+  display: inline-block;
+  border: 2px solid var(--ink);
+  padding: 4px 12px;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 860px) {
+  .w2, .w3, .w4 { grid-column: span 3; }
+  .burst { width: 170px; height: 170px; right: 18px; bottom: 18px; }
+  .burst span { font-size: 1.15rem; }
+}
+
+@media (max-width: 620px) {
+  body { font-size: 1.0625rem; }
+  .book { padding: 14px 12px 36px; }
+  .w2, .w3, .w4, .w6 { grid-column: span 6; }
+  .panel.team { grid-template-columns: 1fr; gap: 24px; }
+  .team .bubble-left::before {
+    left: 36px; top: -22px;
+    border-width: 0 0 22px 22px;
+    border-color: transparent transparent var(--ink) transparent;
+  }
+  .team .bubble-left::after {
+    left: 39px; top: -15px;
+    border-width: 0 0 16px 16px;
+    border-color: transparent transparent var(--white) transparent;
+  }
+  .strip { grid-template-columns: 1fr; }
+  .cover { min-height: 0; }
+  .cover-body { padding: 24px 18px 150px; }
+  .cover-title { -webkit-text-stroke: 3px var(--ink); text-shadow: 5px 5px 0 var(--cyan), 7px 7px 0 var(--ink); }
+  .masthead { font-size: 1.1rem; padding: 6px 16px; }
+  .burst { width: 150px; height: 150px; right: 14px; bottom: 14px; }
+  .burst span { font-size: 1rem; }
+  .chapter { margin-top: 44px; }
+  .chapter-title { flex-wrap: wrap; row-gap: 4px; }
+  .chapter-no { transform: none; }
+  .power-name { font-size: 3.2rem; }
+}
